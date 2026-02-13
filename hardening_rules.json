@@ -1,0 +1,162 @@
+{
+    "version": "1.0",
+    "description": "ACHF SSH Hardening Rules - Security baseline",
+    "rules": [
+        {
+            "id": "SSH-001",
+            "parameter": "PermitRootLogin",
+            "expected": "no",
+            "severity": "critical",
+            "category": "authentication",
+            "description": "Root login must be disabled to prevent direct root access",
+            "cis_reference": "CIS 5.2.10"
+        },
+        {
+            "id": "SSH-002",
+            "parameter": "PasswordAuthentication",
+            "expected": "no",
+            "severity": "high",
+            "category": "authentication",
+            "description": "Password authentication should be disabled in favor of key-based auth",
+            "cis_reference": "CIS 5.2.4"
+        },
+        {
+            "id": "SSH-003",
+            "parameter": "PermitEmptyPasswords",
+            "expected": "no",
+            "severity": "critical",
+            "category": "authentication",
+            "description": "Empty passwords must never be permitted",
+            "cis_reference": "CIS 5.2.11"
+        },
+        {
+            "id": "SSH-004",
+            "parameter": "Protocol",
+            "expected": "2",
+            "severity": "critical",
+            "category": "cryptography",
+            "description": "Only SSH Protocol 2 should be used",
+            "cis_reference": "CIS 5.2.1"
+        },
+        {
+            "id": "SSH-005",
+            "parameter": "X11Forwarding",
+            "expected": "no",
+            "severity": "medium",
+            "category": "network",
+            "description": "X11 forwarding should be disabled unless explicitly needed",
+            "cis_reference": "CIS 5.2.6"
+        },
+        {
+            "id": "SSH-006",
+            "parameter": "MaxAuthTries",
+            "expected": "3",
+            "severity": "medium",
+            "category": "authentication",
+            "description": "Maximum authentication attempts should be limited",
+            "cis_reference": "CIS 5.2.7"
+        },
+        {
+            "id": "SSH-007",
+            "parameter": "ClientAliveInterval",
+            "expected": "300",
+            "severity": "medium",
+            "category": "network",
+            "description": "Client alive interval should be set to timeout idle sessions",
+            "cis_reference": "CIS 5.2.13"
+        },
+        {
+            "id": "SSH-008",
+            "parameter": "ClientAliveCountMax",
+            "expected": "3",
+            "severity": "medium",
+            "category": "network",
+            "description": "Client alive count max limits retries before disconnect"
+        },
+        {
+            "id": "SSH-009",
+            "parameter": "LoginGraceTime",
+            "expected": "60",
+            "severity": "medium",
+            "category": "authentication",
+            "description": "Login grace time should be limited to prevent hanging connections",
+            "cis_reference": "CIS 5.2.16"
+        },
+        {
+            "id": "SSH-010",
+            "parameter": "StrictModes",
+            "expected": "yes",
+            "severity": "high",
+            "category": "permissions",
+            "description": "Strict modes ensures SSH checks file permissions",
+            "cis_reference": "CIS 5.2.2"
+        },
+        {
+            "id": "SSH-011",
+            "parameter": "AllowAgentForwarding",
+            "expected": "no",
+            "severity": "medium",
+            "category": "network",
+            "description": "Agent forwarding should be disabled to prevent credential theft"
+        },
+        {
+            "id": "SSH-012",
+            "parameter": "AllowTcpForwarding",
+            "expected": "no",
+            "severity": "medium",
+            "category": "network",
+            "description": "TCP forwarding should be disabled to prevent tunneling"
+        },
+        {
+            "id": "SSH-013",
+            "parameter": "LogLevel",
+            "expected": "VERBOSE",
+            "severity": "high",
+            "category": "audit",
+            "description": "Log level should be VERBOSE for comprehensive audit trail",
+            "cis_reference": "CIS 5.2.3"
+        },
+        {
+            "id": "SSH-014",
+            "parameter": "Ciphers",
+            "expected": "chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr",
+            "severity": "high",
+            "category": "cryptography",
+            "description": "Only strong ciphers should be allowed",
+            "cis_reference": "CIS 5.2.15"
+        },
+        {
+            "id": "SSH-015",
+            "parameter": "MACs",
+            "expected": "hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256",
+            "severity": "high",
+            "category": "cryptography",
+            "description": "Only strong MAC algorithms should be used",
+            "cis_reference": "CIS 5.2.14"
+        },
+        {
+            "id": "SSH-016",
+            "parameter": "KexAlgorithms",
+            "expected": "curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512",
+            "severity": "high",
+            "category": "cryptography",
+            "description": "Only strong key exchange algorithms should be used"
+        },
+        {
+            "id": "SSH-017",
+            "parameter": "Banner",
+            "expected": "/etc/ssh/banner",
+            "severity": "low",
+            "category": "compliance",
+            "description": "SSH banner should be configured for legal notice"
+        },
+        {
+            "id": "SSH-018",
+            "parameter": "UsePAM",
+            "expected": "yes",
+            "severity": "medium",
+            "category": "authentication",
+            "description": "PAM should be enabled for flexible authentication"
+        }
+    ]
+}

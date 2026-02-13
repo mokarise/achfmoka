@@ -1,0 +1,12 @@
+{
+    "validation_type": "sandbox_test",
+    "timestamp": "2026-02-13T01:54:37Z",
+    "overall_result": "fail",
+    "summary": {
+        "passed": 8,
+        "failed": 1,
+        "total": 9
+    },
+    "patch_hash": "11652edf6a7c4437810ec1d426c4026a",
+    "results": [{"test":"syntax_validation","status":"pass","details":"Bash syntax is valid"},{"test":"syntax_ssh_config","status":"pass","details":"Contains SSH config modifications"},{"test":"syntax_safety","status":"pass","details":"No dangerous patterns detected"},{"test":"permission_check","status":"pass","details":"No privilege escalation patterns found"},{"test":"file_scope","status":"fail","details":"Patch modifies 1 files outside expected scope"},{"test":"compliance_root","status":"pass","details":"PermitRootLogin is 'no'"},{"test":"compliance_password","status":"pass","details":"PasswordAuthentication is 'no'"},{"test":"idempotency","status":"pass","details":"Patch is idempotent - second apply produces same result"},{"test":"rollback_backup","status":"pass","details":"Patch creates backup before modifications"}]
+}
